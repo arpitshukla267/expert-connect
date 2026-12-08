@@ -33,14 +33,17 @@ export async function sendOtpEmail({ to, otp, purpose }) {
     try {
       await sendEmail({ to, subject, text });
       logger.info({ to, purpose }, 'OTP email dispatched via Resend');
+      return { delivered: true };
     } catch (err) {
       logger.error({ err, to }, 'Failed to deliver OTP email via Resend');
       if (env.isProd) throw err;
       // In non-prod, fallback to console log
       console.log(`\n========================================\n[EMAIL OTP FALLBACK] To: ${to}\nPurpose: ${purpose}\nCode: ${otp}\n========================================\n`);
+      return { delivered: false, testOtp: otp };
     }
   } else {
     logger.info({ to, purpose, otp }, `[EMAIL OTP] Verification code for ${to}: ${otp}`);
     console.log(`\n========================================\n[EMAIL OTP] To: ${to}\nPurpose: ${purpose}\nCode: ${otp}\n========================================\n`);
+    return { delivered: false, testOtp: otp };
   }
 }

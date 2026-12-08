@@ -63,12 +63,13 @@ export async function register(req, res, input) {
     { upsert: true, new: true },
   );
 
-  await sendOtpEmail({ to: input.email, otp, purpose: 'SIGNUP' });
+  const mailResult = await sendOtpEmail({ to: input.email, otp, purpose: 'SIGNUP' });
 
   return {
     requireOtp: true,
     email: input.email,
     message: 'Verification code sent to your email.',
+    ...(mailResult?.testOtp ? { testOtp: mailResult.testOtp } : {}),
   };
 }
 
@@ -168,12 +169,13 @@ export async function login(req, res, { email, password }) {
     { upsert: true, new: true },
   );
 
-  await sendOtpEmail({ to: email, otp, purpose: 'LOGIN' });
+  const mailResult = await sendOtpEmail({ to: email, otp, purpose: 'LOGIN' });
 
   return {
     requireOtp: true,
     email: user.email,
     message: 'Verification code sent to your registered email.',
+    ...(mailResult?.testOtp ? { testOtp: mailResult.testOtp } : {}),
   };
 }
 
@@ -226,11 +228,12 @@ export async function resendOtp(req, { email, purpose }) {
   record.lastSentAt = new Date();
   await record.save();
 
-  await sendOtpEmail({ to: email, otp, purpose });
+  const mailResult = await sendOtpEmail({ to: email, otp, purpose });
 
   return {
     ok: true,
     message: 'A new verification code has been sent to your email.',
+    ...(mailResult?.testOtp ? { testOtp: mailResult.testOtp } : {}),
   };
 }
 

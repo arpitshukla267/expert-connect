@@ -5,7 +5,7 @@ import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import { api } from "@/lib/client";
 import { User, roleHome } from "@/lib/domain";
 
-type AuthResponse = User | { requireOtp: boolean; email: string; message?: string };
+type AuthResponse = User | { requireOtp: boolean; email: string; message?: string; testOtp?: string };
 
 export function AuthForm({
   register = false,
@@ -49,6 +49,9 @@ export function AuthForm({
       });
 
       if ("requireOtp" in res && res.requireOtp) {
+        if (res.testOtp) {
+          console.log(`[EMAIL OTP - TESTING MODE] Email: ${res.email || emailVal} | Code: ${res.testOtp}`);
+        }
         setOtpEmail(res.email || emailVal);
         setOtpStep(true);
         setOtp("");
@@ -92,10 +95,13 @@ export function AuthForm({
     setError("");
     setInfo("");
     try {
-      const res = await api<{ ok: boolean; message: string }>("auth/resend-otp", {
+      const res = await api<{ ok: boolean; message: string; testOtp?: string }>("auth/resend-otp", {
         email: otpEmail,
         purpose: register ? "SIGNUP" : "LOGIN",
       });
+      if (res.testOtp) {
+        console.log(`[EMAIL OTP - TESTING MODE] Email: ${otpEmail} | Code: ${res.testOtp}`);
+      }
       setCooldown(60);
       setInfo(res.message || "A new verification code has been sent to your email.");
     } catch (e) {
