@@ -1,0 +1,543 @@
+/* Landing-page sections. Shared cards, buttons and black text stay in platform.css. */
+.guidance-hero {
+  padding-top: 58px;
+  padding-bottom: 34px;
+}
+.guidance-hero h1 {
+  font-size: clamp(32px, 4vw, 52px);
+  line-height: 1.17;
+  letter-spacing: -1.8px;
+  font-weight: 500;
+}
+.guidance-hero .guidance-hero-lead {
+  font-size: 16px;
+  margin-top: 20px;
+}
+.guidance-hero .guidance-hero-description {
+  max-width: 680px;
+  margin: 10px auto 0;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.guidance-hero .search-bar {
+  margin-top: 26px;
+}
+.guidance-hero .guidance-hero-prompt {
+  font-size: 12px;
+  margin-top: 17px;
+}
+.guidance-hero-trust {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 26px;
+  margin-top: 24px;
+}
+.guidance-hero-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+.guidance-section {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+.guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.guidance-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e8e8eb;
+  border-radius: 22px;
+  padding: 26px;
+  background: white;
+  min-width: 0;
+}
+.guidance-card-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.guidance-card-top .eyebrow {
+  margin: 0;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.1px;
+}
+.guidance-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #e9f0e6;
+}
+.guidance-tone-1 .guidance-icon {
+  background: #ffe2e7;
+}
+.guidance-tone-2 .guidance-icon {
+  background: #eae5f6;
+}
+.guidance-tone-3 .guidance-icon {
+  background: #e0edf5;
+}
+.guidance-tone-4 .guidance-icon {
+  background: #fff0d6;
+}
+.guidance-tone-5 .guidance-icon {
+  background: #efe7df;
+}
+.guidance-card h3 {
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+.guidance-card > p {
+  font-size: 13px;
+  line-height: 1.85;
+  margin-top: 14px;
+  margin-bottom: 24px;
+}
+.guidance-topics {
+  border-top: 1px solid #e9e9ed;
+  padding-top: 16px;
+  margin-top: auto;
+}
+.guidance-topics summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+}
+.guidance-topics summary span {
+  display: inline;
+  margin-left: 7px;
+  font-size: 11px;
+  font-weight: 400;
+}
+.guidance-topics ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  list-style: none;
+  margin: 15px 0 0;
+  padding: 0;
+}
+.guidance-topics li {
+  font-size: 11px;
+  padding: 6px 9px;
+  background: #f5f5f7;
+  border-radius: 6px;
+}
+.guidance-explore {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+}
+.guidance-explore:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guidance-center-action {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+}
+.question-section {
+  padding: 64px 0;
+  background: #fcf5f5;
+}
+.question-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: center;
+}
+.question-layout h2,
+.guidance-choice h2,
+.perspective-section h2 {
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  line-height: 1.3;
+}
+.question-layout p:not(.eyebrow),
+.guidance-choice > div > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.9;
+  margin-top: 16px;
+  max-width: 470px;
+}
+.question-layout h3 {
+  font-size: 18px;
+  font-weight: 500;
+  margin-top: 25px;
+}
+.question-layout .action-button {
+  margin-top: 26px;
+}
+.question-list {
+  display: grid;
+  gap: 11px;
+}
+.question-list button {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid #eedfe1;
+  background: white;
+  border-radius: 15px;
+  padding: 19px;
+  font-size: 14px;
+}
+.question-list button > span {
+  flex: 1;
+}
+.question-list button:hover {
+  border-color: #e994a0;
+}
+.guidance-choice {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 70px;
+  align-items: center;
+}
+.choice-panel {
+  background: #f6f6f8;
+  border-radius: 22px;
+  padding: 32px;
+}
+.choice-panel h3 {
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+.choice-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 22px 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.choice-panel li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.choice-panel li svg {
+  margin-top: 1px;
+}
+.choice-panel p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.guidance-how {
+  border-top: 1px solid #ededf0;
+  border-bottom: 1px solid #ededf0;
+}
+.situations-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.situations-grid button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 24px;
+  border: 1px solid #e8e8ed;
+  border-radius: 18px;
+  background: white;
+  gap: 24px;
+}
+.situations-grid button > span {
+  font-size: 16px;
+  line-height: 1.6;
+  flex: 1;
+}
+.situations-grid b {
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.situations-grid button:hover {
+  background: #fcf5f5;
+  border-color: #efc9cf;
+}
+.why-section {
+  padding: 64px 0;
+  background: #f7f7f9;
+}
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin-top: 40px;
+}
+.why-grid article {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.why-grid article > span {
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  background: #ffe2e7;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.why-grid h3 {
+  font-weight: 500;
+  font-size: 16px;
+}
+.why-grid p {
+  font-size: 13px;
+  line-height: 1.85;
+  margin-top: 9px;
+}
+.perspective-section {
+  padding-top: 72px;
+  padding-bottom: 72px;
+  max-width: 750px;
+  text-align: center;
+}
+.perspective-section > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 20px auto 10px;
+  max-width: 620px;
+}
+.expert-invite > div > div {
+  max-width: 680px;
+}
+.expert-invite p {
+  line-height: 1.9;
+}
+.expert-invite .action-button {
+  flex-shrink: 0;
+}
+.guidance-final {
+  text-align: center;
+  padding-bottom: 65px;
+}
+.guidance-final h2 {
+  font-size: clamp(30px, 3.7vw, 46px);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -1.3px;
+}
+.guidance-final > p:not(.eyebrow) {
+  font-size: 14px;
+  line-height: 1.85;
+  margin-top: 20px;
+}
+.guidance-final .action-button {
+  margin-top: 24px;
+}
+.guidance-final .guidance-signoff {
+  font-size: 12px;
+  margin-top: 28px;
+}
+.guidance-footer-areas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 20px;
+}
+.guidance-footer-areas button {
+  border: 0;
+  background: none;
+  padding: 4px 0;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 1050px) {
+  .guidance-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .question-layout,
+  .guidance-choice {
+    gap: 35px;
+  }
+  .why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expert-invite > div {
+    flex-wrap: wrap;
+  }
+  .guidance-hero h1 {
+    font-size: 42px;
+  }
+}
+@media (max-width: 760px) {
+  .guidance-hero {
+    padding-top: 32px;
+    padding-bottom: 24px;
+  }
+  .guidance-hero h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+  }
+  .guidance-hero .guidance-hero-lead {
+    font-size: 14px;
+  }
+  .guidance-hero .guidance-hero-description {
+    font-size: 12px;
+    line-height: 1.8;
+    max-width: 440px;
+  }
+  .guidance-hero .search-button {
+    padding: 0 15px;
+    font-size: 11px;
+  }
+  .guidance-hero .direct-search-input {
+    font-size: 12px;
+  }
+  .guidance-hero .guidance-hero-prompt {
+    font-size: 11px;
+    line-height: 1.8;
+  }
+  .guidance-hero-trust {
+    gap: 10px 16px;
+  }
+  .guidance-hero-trust span {
+    font-size: 10px;
+  }
+  .guidance-hero-trust svg {
+    width: 14px;
+    height: 14px;
+  }
+  .guidance-section {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+  .guidance-grid {
+    gap: 14px;
+  }
+  .guidance-card {
+    padding: 22px;
+  }
+  .guidance-card h3 {
+    font-size: 20px;
+  }
+  .question-layout,
+  .guidance-choice {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .question-section,
+  .why-section {
+    padding: 42px 0;
+  }
+  .question-layout h2,
+  .guidance-choice h2,
+  .perspective-section h2 {
+    font-size: 28px;
+  }
+  .question-layout p:not(.eyebrow),
+  .guidance-choice > div > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .question-list button {
+    padding: 16px;
+    font-size: 13px;
+  }
+  .choice-panel {
+    padding: 24px;
+  }
+  .situations-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .situations-grid button {
+    padding: 20px;
+  }
+  .situations-grid button > span {
+    font-size: 14px;
+  }
+  .why-grid {
+    gap: 28px 20px;
+  }
+  .why-grid h3 {
+    font-size: 14px;
+  }
+  .why-grid p {
+    font-size: 12px;
+  }
+  .perspective-section {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+  .guidance-final {
+    padding-bottom: 45px;
+  }
+  .guidance-final > p:not(.eyebrow) {
+    font-size: 13px;
+  }
+  .guidance-footer-areas {
+    gap: 10px 16px;
+  }
+}
+@media (max-width: 520px) {
+  .guidance-grid,
+  .why-grid {
+    grid-template-columns: 1fr;
+  }
+  .guidance-hero-trust {
+    gap: 9px 13px;
+  }
+  .guidance-hero .search-bar {
+    gap: 8px;
+    padding-left: 14px;
+  }
+  .guidance-hero .search-leading-icon {
+    width: 17px;
+  }
+  .guidance-hero h1 {
+    font-size: 30px;
+  }
+  .guidance-topics summary span {
+    font-size: 10px;
+  }
+  .choice-panel ul {
+    grid-template-columns: 1fr;
+  }
+  .situations-grid {
+    grid-template-columns: 1fr;
+  }
+  .guidance-hero .search-button {
+    padding: 0 11px;
+    font-size: 10px;
+  }
+  .guidance-hero .direct-search-input {
+    font-size: 11px;
+  }
+  .guidance-hero .eyebrow {
+    font-size: 10px;
+  }
+}
